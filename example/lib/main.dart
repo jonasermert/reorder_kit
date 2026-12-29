@@ -35,6 +35,8 @@ class _ExamplePageState extends State<ExamplePage> {
   final _counters = [for (var i = 1; i <= 6; i++) 'Card $i'];
 
   final _tasks = ['Write the code', 'Test it', 'Ship it'];
+  final _prices = {'Coffee': 3.2, 'Croissant': 2.4, 'Orange juice': 4.5};
+  late final _products = _prices.keys.toList();
   final _columns = ['Name', 'Date', 'Status'];
 
   Widget _lift(BuildContext context, int index, Widget child) => Material(
@@ -125,6 +127,31 @@ class _ExamplePageState extends State<ExamplePage> {
                 ),
             ],
           ),
+          const SizedBox(height: 32),
+          Text('A table with a pinned header. Long press to drag.', style: titles),
+          const SizedBox(height: 12),
+          ReorderableTable(
+            border: TableBorder.all(color: Theme.of(context).colorScheme.outlineVariant),
+            columnWidths: const {1: IntrinsicColumnWidth()},
+            canReorder: (index) => index != 0,
+            feedbackBuilder: (context, index, child) => Material(elevation: 4, child: child),
+            onReorder: (oldIndex, newIndex) =>
+                setState(() => _products.insert(newIndex - 1, _products.removeAt(oldIndex - 1))),
+            children: [
+              TableRow(
+                key: const ValueKey('header'),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                ),
+                children: const [_Cell('Product'), _Cell('Price')],
+              ),
+              for (final product in _products)
+                TableRow(
+                  key: ValueKey(product),
+                  children: [_Cell(product), _Cell(_prices[product]!.toStringAsFixed(2))],
+                ),
+            ],
+          ),
         ],
       ),
     );
@@ -160,4 +187,14 @@ class _CounterCardState extends State<CounterCard> {
       ),
     ),
   );
+}
+
+class _Cell extends StatelessWidget {
+  const _Cell(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) =>
+      Padding(padding: const EdgeInsets.all(12), child: Text(text));
 }

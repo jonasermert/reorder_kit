@@ -99,6 +99,13 @@ abstract class ReorderableLayout extends StatefulWidget {
   (Widget content, Widget Function(Key key, Widget item)? wrapItem) unwrapChild(Widget child) =>
       (child, null);
 
+  /// Whether an item is left out of the semantics tree while it is dragged.
+  ///
+  /// [OverlayPortal] adds semantics nodes of its own, which some semantics
+  /// roles do not allow as children.
+  @internal
+  bool get excludeDraggedSemantics => false;
+
   @override
   State<ReorderableLayout> createState() => _ReorderableLayoutState();
 }
@@ -348,12 +355,16 @@ class _ReorderableLayoutState extends State<ReorderableLayout> with TickerProvid
       child: RawGestureDetector(
         gestures: _isMovable(index) && !widget.useDragHandles ? _itemGestures(key) : const {},
         child: session != null && session.key == key
-            ? OverlayPortal(
-                controller: session.portal,
-                overlayChildBuilder: (context) => _buildFeedback(context, session, index, content),
-                child: SizedBox.fromSize(
-                  size: session.size,
-                  child: widget.placeholderBuilder?.call(context, index),
+            ? ExcludeSemantics(
+                excluding: widget.excludeDraggedSemantics,
+                child: OverlayPortal(
+                  controller: session.portal,
+                  overlayChildBuilder: (context) =>
+                      _buildFeedback(context, session, index, content),
+                  child: SizedBox.fromSize(
+                    size: session.size,
+                    child: widget.placeholderBuilder?.call(context, index),
+                  ),
                 ),
               )
             : content,
