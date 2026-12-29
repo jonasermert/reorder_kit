@@ -1,6 +1,6 @@
 # reorder_kit
 
-Drag-and-drop reordering for `Wrap`, `Row` and `Column` layouts. **Prototype, API may change.**
+Drag-and-drop reordering for `Wrap`, `Row`, `Column` and `Table` layouts. **Prototype, API may change.**
 
 - Items keep their state while dragged and after being dropped.
 - Pin individual items with `canReorder`.
@@ -25,6 +25,11 @@ ReorderableWrap(
 work like `Row` and `Column`. To let an item fill the free space, use an
 `Expanded` or `Flexible` with a key directly as child.
 
+`ReorderableTable` reorders the rows of a `Table`. Pass the same `TableRow`s,
+each with a unique key, and pin a header row with `canReorder`. Columns keep
+their width while a row is dragged. The table draws its border itself, so use
+`feedbackBuilder` to decorate the dragged row.
+
 For drag handles, set `useDragHandles: true` and put a
 `ReorderableDragHandle` inside each item.
 
@@ -38,8 +43,9 @@ For drag handles, set `useDragHandles: true` and put a
 ## Limitations
 
 - A pinned item is a barrier: other items cannot be moved past it.
-- All children are built and laid out, as in `Wrap`, `Row` and `Column`. Not meant for very long lists.
+- All children are built and laid out, as in the layouts they replace. Not meant for very long lists.
 - The dragged item does not follow scaling or rotation applied by ancestors.
 - No keyboard or screen reader reordering yet.
 - `ReorderableRow` does not support `CrossAxisAlignment.baseline`, and neither variant supports `Spacer`.
-- No `Table` variant yet.
+- `ReorderableTable` reorders rows, not columns.
+- A table row is hidden from screen readers while it is dragged.

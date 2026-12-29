@@ -1,3 +1,7 @@
+## 0.1.0-dev.3
+
+- Added `ReorderableTable` to reorder the rows of a table.
+
 ## 0.1.0-dev.2
 
 - Added `ReorderableRow` and `ReorderableColumn`, including `Expanded` and `Flexible` items.
