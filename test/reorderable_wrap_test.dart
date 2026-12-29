@@ -35,9 +35,7 @@ class _ItemState extends State<Item> {
         children: [
           Text('${widget.name}$taps'),
           if (widget.handle)
-            const ReorderableWrapDragHandle(
-              child: SizedBox(width: 20, height: 20, child: Text('=')),
-            ),
+            const ReorderableDragHandle(child: SizedBox(width: 20, height: 20, child: Text('='))),
         ],
       ),
     ),
