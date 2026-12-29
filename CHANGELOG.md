@@ -1,3 +1,9 @@
+## 0.1.0-dev.2
+
+- Added `ReorderableRow` and `ReorderableColumn`, including `Expanded` and `Flexible` items.
+- **Breaking:** renamed `ReorderableWrapDragHandle` to `ReorderableDragHandle`, as it now works in all layouts.
+- Neighbors no longer glide when an item only changes its size, which could make items overlap.
+
 ## 0.1.0-dev.1
 
-- First prototype with `ReorderableWrap` and `ReorderableWrapDragHandle`.
+- First prototype with `ReorderableWrap` and a drag handle.

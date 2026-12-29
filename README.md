@@ -1,6 +1,6 @@
 # reorder_kit
 
-Drag-and-drop reordering for `Wrap` layouts. **Prototype, API may change.**
+Drag-and-drop reordering for `Wrap`, `Row` and `Column` layouts. **Prototype, API may change.**
 
 - Items keep their state while dragged and after being dropped.
 - Pin individual items with `canReorder`.
@@ -21,8 +21,12 @@ ReorderableWrap(
 )
 ```
 
+`ReorderableRow` and `ReorderableColumn` take the same options and otherwise
+work like `Row` and `Column`. To let an item fill the free space, use an
+`Expanded` or `Flexible` with a key directly as child.
+
 For drag handles, set `useDragHandles: true` and put a
-`ReorderableWrapDragHandle` inside each item.
+`ReorderableDragHandle` inside each item.
 
 ## Coming from `reorderables`
 
@@ -34,7 +38,8 @@ For drag handles, set `useDragHandles: true` and put a
 ## Limitations
 
 - A pinned item is a barrier: other items cannot be moved past it.
-- All children are built and laid out, as in `Wrap`. Not meant for very long lists.
+- All children are built and laid out, as in `Wrap`, `Row` and `Column`. Not meant for very long lists.
 - The dragged item does not follow scaling or rotation applied by ancestors.
 - No keyboard or screen reader reordering yet.
-- No `Row`, `Column` or `Table` variants yet.
+- `ReorderableRow` does not support `CrossAxisAlignment.baseline`, and neither variant supports `Spacer`.
+- No `Table` variant yet.

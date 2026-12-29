@@ -1,9 +1,11 @@
-/// Drag-and-drop reordering for multi-run layouts.
+/// Drag-and-drop reordering for `Wrap`, `Row` and `Column` layouts.
 library;
 
-export 'src/reorderable_wrap.dart'
+export 'src/reorderable_flex.dart' show ReorderableColumn, ReorderableRow;
+export 'src/reorderable_layout.dart'
     show
-        ReorderableWrap,
-        ReorderableWrapDragHandle,
         ReorderFeedbackBuilder,
-        ReorderPlaceholderBuilder;
+        ReorderPlaceholderBuilder,
+        ReorderableDragHandle,
+        ReorderableLayout;
+export 'src/reorderable_wrap.dart' show ReorderableWrap;

@@ -34,6 +34,9 @@ class _ExamplePageState extends State<ExamplePage> {
   ];
   final _counters = [for (var i = 1; i <= 6; i++) 'Card $i'];
 
+  final _tasks = ['Write the code', 'Test it', 'Ship it'];
+  final _columns = ['Name', 'Date', 'Status'];
+
   Widget _lift(BuildContext context, int index, Widget child) => Material(
     type: MaterialType.transparency,
     child: Transform.scale(scale: 1.05, child: child),
@@ -84,6 +87,44 @@ class _ExamplePageState extends State<ExamplePage> {
                 setState(() => _counters.insert(newIndex, _counters.removeAt(oldIndex))),
             children: [for (final name in _counters) CounterCard(key: ValueKey(name), name: name)],
           ),
+          const SizedBox(height: 32),
+          Text('A row with expanded items.', style: titles),
+          const SizedBox(height: 12),
+          ReorderableRow(
+            spacing: 8,
+            needsLongPress: false,
+            feedbackBuilder: _lift,
+            onReorder: (oldIndex, newIndex) =>
+                setState(() => _columns.insert(newIndex, _columns.removeAt(oldIndex))),
+            children: [
+              for (final name in _columns)
+                Expanded(
+                  key: ValueKey(name),
+                  flex: name == 'Name' ? 2 : 1,
+                  child: Card.filled(
+                    margin: EdgeInsets.zero,
+                    child: Padding(padding: const EdgeInsets.all(12), child: Text(name)),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 32),
+          Text('A column. Long press to drag.', style: titles),
+          const SizedBox(height: 12),
+          ReorderableColumn(
+            spacing: 4,
+            feedbackBuilder: _lift,
+            onReorder: (oldIndex, newIndex) =>
+                setState(() => _tasks.insert(newIndex, _tasks.removeAt(oldIndex))),
+            children: [
+              for (final task in _tasks)
+                Card(
+                  key: ValueKey(task),
+                  margin: EdgeInsets.zero,
+                  child: ListTile(title: Text(task)),
+                ),
+            ],
+          ),
         ],
       ),
     );
@@ -110,7 +151,7 @@ class _CounterCardState extends State<CounterCard> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const ReorderableWrapDragHandle(
+          const ReorderableDragHandle(
             child: Padding(padding: EdgeInsets.all(8), child: Icon(Icons.drag_indicator)),
           ),
           Text(widget.name),

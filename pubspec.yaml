@@ -1,6 +1,6 @@
 name: reorder_kit
-description: Drag-and-drop reordering for Wrap layouts. Keeps item state, supports pinned items and drag handles, and animates items into place.
-version: 0.1.0-dev.1
+description: Drag-and-drop reordering for Wrap, Row and Column layouts. Keeps item state, supports pinned items and drag handles, and animates items into place.
+version: 0.1.0-dev.2
 publish_to: none # Remove once repository and license are set.
 
 environment:
