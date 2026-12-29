@@ -1,3 +1,12 @@
+## 0.1.0
+
+First public release.
+
+- `ReorderableWrap`, `ReorderableRow`, `ReorderableColumn` and `ReorderableTable`.
+- Items keep their state, can be pinned with `canReorder`, and glide to their new place.
+- Drags start by long press, immediately, or only from a `ReorderableDragHandle`.
+- Scroll views scroll while an item is dragged to their edge.
+
 ## 0.1.0-dev.3
 
 - Added `ReorderableTable` to reorder the rows of a table.
