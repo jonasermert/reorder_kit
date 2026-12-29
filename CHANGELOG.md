@@ -1,3 +1,8 @@
+## 0.1.1
+
+- Rewrote the README as a full guide with animations, an option table, FAQ and troubleshooting.
+- No changes to the library.
+
 ## 0.1.0
 
 First public release.
