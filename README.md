@@ -1,11 +1,27 @@
 # reorder_kit
 
-Drag-and-drop reordering for `Wrap`, `Row`, `Column` and `Table` layouts. **Prototype, API may change.**
+Drag-and-drop reordering for `Wrap`, `Row`, `Column` and `Table` layouts.
+
+This is an early release: until 1.0.0, minor versions may change the API.
 
 - Items keep their state while dragged and after being dropped.
 - Pin individual items with `canReorder`.
 - Drag by long press, immediately, or only by a handle.
 - Items glide to their new place, and scroll views scroll at the edges.
+
+## Getting started
+
+```bash
+flutter pub add reorder_kit
+```
+
+```dart
+import 'package:reorder_kit/reorder_kit.dart';
+```
+
+## Usage
+
+Every child needs a unique key. Update your list in `onReorder`:
 
 ```dart
 ReorderableWrap(
